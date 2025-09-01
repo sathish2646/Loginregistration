@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -9,7 +9,7 @@ import { AuthProvider } from './context/UserContext'
 
 function App() {
   return (
-     <BrowserRouter>
+     <HashRouter>
    <AuthProvider>
       <NavBarWithLocation />
       <Routes>
@@ -18,7 +18,7 @@ function App() {
         <Route path='/dashboard' element={<Dashboard />} />
       </Routes>
    </AuthProvider>
-       </BrowserRouter>
+       </HashRouter>
   )
 }
 
